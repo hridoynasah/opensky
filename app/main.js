@@ -59,6 +59,7 @@ const { Gemini } = require("./gemini");
 const LocalVision = require("./local-vision");
 const MiniCPM = require("./minicpm");
 const { Vercel, CustomGateway, gatewayModels } = require("./vercel");
+const { Anthropic, anthropicModels } = require("./anthropic");
 const { DeepSeek, deepseekModels } = require("./deepseek");
 const {
   ready,
@@ -1181,6 +1182,8 @@ handle("models", async () => {
     openrouter: async () => (routerList = await catalog()),
     trustedrouter: trustedRouterModels,
     vercel: gatewayModels,
+    anthropic: async () =>
+      anthropicModels(readKey("anthropic", config, safeStorage, providerEnv)),
     deepseek: async () =>
       deepseekModels(readKey("deepseek", config, safeStorage, providerEnv)),
     chatgpt: () => account(false),
@@ -3086,6 +3089,7 @@ function connect() {
     openrouter: config.routerAudio ? OpenRouter : OpenRouterText,
     trustedrouter: TrustedRouter,
     vercel: Vercel,
+    anthropic: Anthropic,
     deepseek: DeepSeek,
     custom: CustomGateway,
   }[mode];
@@ -3322,6 +3326,7 @@ ipcMain.handle("settings", (event) => {
 const links = {
   openai: "https://platform.openai.com/api-keys",
   google: "https://aistudio.google.com/apikey",
+  anthropic: "https://platform.claude.com/settings/keys",
   openrouter: "https://openrouter.ai/settings/keys",
   vercel:
     "https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys&title=AI+Gateway+API+Keys",

@@ -28,6 +28,7 @@ body:
         - Gemini Live · OpenRouter
         - OpenAI API · Realtime
         - Custom OpenAI-compatible API
+        - Anthropic API
         - DeepSeek API
         - OpenRouter API
         - TrustedRouter API

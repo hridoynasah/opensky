@@ -904,6 +904,8 @@ const korean = {
   "OpenAI Realtime is temporarily unavailable. Try again shortly.":
     "OpenAI Realtime을 일시적으로 사용할 수 없습니다. 잠시 후 다시 시도하세요.",
   "Check your OpenAI API key.": "OpenAI API 키를 확인하세요.",
+  "Claude declined this request. Try asking in another way.":
+    "Claude가 이 요청을 거절했습니다. 다른 방식으로 요청해 보세요.",
   "Check your OpenAI API key and access to this Realtime model.":
     "OpenAI API 키와 이 Realtime 모델에 대한 접근 권한을 확인하세요.",
   "OpenAI rate limit or quota reached. Check your usage and try again.":
@@ -1758,6 +1760,8 @@ const simplifiedChinese = {
   "OpenAI Realtime is temporarily unavailable. Try again shortly.":
     "OpenAI Realtime 暂时不可用。请稍后重试。",
   "Check your OpenAI API key.": "请检查你的 OpenAI API 密钥。",
+  "Claude declined this request. Try asking in another way.":
+    "Claude 拒绝了此请求。请换一种方式提问。",
   "Check your OpenAI API key and access to this Realtime model.":
     "请检查你的 OpenAI API 密钥以及对此 Realtime 模型的访问权限。",
   "OpenAI rate limit or quota reached. Check your usage and try again.":
@@ -2678,6 +2682,8 @@ const traditionalChinese = {
   "OpenAI Realtime is temporarily unavailable. Try again shortly.":
     "OpenAI Realtime 暫時無法使用。請稍後再試。",
   "Check your OpenAI API key.": "請檢查你的 OpenAI API 金鑰。",
+  "Claude declined this request. Try asking in another way.":
+    "Claude 拒絕了這項要求。請換個方式提問。",
   "Check your OpenAI API key and access to this Realtime model.":
     "請檢查你的 OpenAI API 金鑰以及此 Realtime 模型的存取權限。",
   "OpenAI rate limit or quota reached. Check your usage and try again.":

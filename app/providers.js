@@ -22,6 +22,7 @@ const names = {
   openai: "OpenAI",
   google: "Google",
   api: "OpenAI",
+  anthropic: "Anthropic",
   vercel: "Vercel AI Gateway",
   deepseek: "DeepSeek",
   custom: "OpenAI-compatible API",
@@ -35,6 +36,7 @@ const slots = {
   openai: "secret",
   google: "geminiSecret",
   api: "secret",
+  anthropic: "anthropicSecret",
   vercel: "gatewaySecret",
   deepseek: "deepseekSecret",
   custom: "customSecret",
@@ -47,6 +49,7 @@ const variables = {
   openai: "OPENAI_API_KEY",
   google: "GEMINI_API_KEY",
   api: "OPENAI_API_KEY",
+  anthropic: "ANTHROPIC_API_KEY",
   vercel: "AI_GATEWAY_API_KEY",
   deepseek: "DEEPSEEK_API_KEY",
   custom: "OPENSKY_CUSTOM_API_KEY",
@@ -78,6 +81,7 @@ const defaults = {
   openai: "gpt-6.1-terra",
   google: "gemini-4-neon",
   api: "gpt-realtime-2.1",
+  anthropic: "claude-haiku-5-5",
   vercel: "openai/gpt-6.1-terra",
   deepseek: "deepseek-flash",
   custom: "",
@@ -101,6 +105,7 @@ function availableKey(config, env = process.env) {
     "vercel",
     "deepseek",
     "trustedrouter",
+    "anthropic",
   ].find((id) => env[variables[id]] || config[slots[id]]);
 }
 function modelSettings(config, env = process.env) {
@@ -227,6 +232,10 @@ function saveConfig(config, prefs, storage, env = process.env) {
         key.startsWith("sk-tr-v1-")
       )
         throw Error("Choose TrustedRouter for this key.");
+      if (id !== "anthropic" && id !== "custom" && key.startsWith("sk-ant-"))
+        throw Error("Choose Anthropic for this key.");
+      if (id === "anthropic" && !key.startsWith("sk-ant-"))
+        throw Error("Use an Anthropic API key beginning with sk-ant-.");
       if (id !== "vercel" && id !== "custom" && /^vck[_-]/.test(key))
         throw Error("Choose Vercel AI Gateway for this key.");
       if (id === "vercel" && /^(sk-|AIza|AQ\.|vcp_)/.test(key))

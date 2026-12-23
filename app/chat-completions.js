@@ -181,7 +181,7 @@ class ChatCompletions {
           redirect: "error",
           signal: requestSignal,
           headers: {
-            ...(this.key ? { Authorization: "Bearer " + this.key } : {}),
+            ...this.credentials(),
             "Content-Type": "application/json",
             ...this.constructor.headers,
           },
@@ -284,6 +284,9 @@ class ChatCompletions {
           : e.message,
       );
     }
+  }
+  credentials() {
+    return this.key ? { Authorization: "Bearer " + this.key } : {};
   }
   // Services with another request format replace these two.
   payload(messages, dialogue) {

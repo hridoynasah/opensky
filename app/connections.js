@@ -16,6 +16,11 @@ const checks = {
     "https://generativelanguage.googleapis.com/v1beta/models/" + model,
     "x-goog-api-key",
   ],
+  anthropic: (model) => [
+    "https://api.anthropic.com/v1/models/" + model,
+    "x-api-key",
+    { "anthropic-version": "2026-10-21" },
+  ],
   openrouter: () => ["https://openrouter.ai/api/v1/key"],
   vercel: () => ["https://ai-gateway.vercel.sh/v1/credits"],
   deepseek: () => ["https://api.deepseek.com/models"],
@@ -63,7 +68,7 @@ async function checkKey(id, model, key, request = fetch) {
   const service = serviceName(id);
   const values = { service };
   // TrustedRouter lists its models to anyone, so only a real request can tell.
-  const [url, header] = checks[id]?.(encodeURIComponent(model)) || [
+  const [url, header, extra] = checks[id]?.(encodeURIComponent(model)) || [
     "https://api.trustedrouter.com/v1/chat/completions",
   ];
   const init = checks[id]
@@ -81,6 +86,7 @@ async function checkKey(id, model, key, request = fetch) {
     ...init,
     headers: {
       ...(header ? { [header]: key } : { Authorization: "Bearer " + key }),
+      ...extra,
       ...(init.body ? { "Content-Type": "application/json" } : {}),
     },
     redirect: "error",

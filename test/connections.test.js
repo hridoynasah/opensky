@@ -11,6 +11,7 @@ test("a key is recognized without sending it, and shared beginnings are asked ab
   assert.equal(recognize(" sk-proj-abc\n").service, "OpenAI");
   assert.equal(recognize("AIzaSynthetic").service, "Google");
   assert.equal(recognize("AQ.synthetic").service, "Google");
+  assert.equal(recognize("sk-ant-api03-abc").service, "Anthropic");
   assert.equal(recognize("sk-or-v1-abc").service, "OpenRouter");
   assert.equal(recognize("vck_abc").service, "Vercel");
   assert.equal(recognize("sk-tr-v1-abc").service, "TrustedRouter");
@@ -41,6 +42,7 @@ test("checking a key sends it to its own service and never repeats it in errors"
     api: "api.openai.com",
     gemini: "generativelanguage.googleapis.com",
     google: "generativelanguage.googleapis.com",
+    anthropic: "api.anthropic.com",
     openrouter: "openrouter.ai",
     routerlive: "openrouter.ai",
     vercel: "ai-gateway.vercel.sh",
